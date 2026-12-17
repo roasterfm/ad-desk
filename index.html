@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ad Desk · @being_wadian Creator Network</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#151a35;--mute:#565c78;--line:#dde0ec;--blue:#2d43d8;--sun:#ffc531;--ok:#15803d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(34px,6vw,60px);margin-bottom:14px}
+h2{font-size:24px;margin-bottom:14px}
+h3{font-size:16px;margin:22px 0 10px}
+a{color:var(--blue)}
+.w{max-width:1100px;margin:auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
+section{margin:48px 0;scroll-margin-top:20px}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center}
+.drop{background:var(--sun);border-radius:20px;padding:26px}
+.drop b{display:block;font:800 32px/1.15 "Bricolage Grotesque",sans-serif;margin:6px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{font-size:26px;display:block}
+.mute,small{color:var(--mute)}
+.desk{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.pick{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,background .15s}
+.pick b{display:block}
+.pick[aria-pressed=true]{border-color:var(--blue);background:#eef0ff}
+label{display:block;font-weight:600;font-size:13px;margin-top:12px}
+input,select,textarea{width:100%;margin-top:4px;padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+.btn{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:600 15px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;transition:opacity .15s}
+.btn:hover{opacity:.92}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.pay{background:var(--ok)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row.strong{font-weight:700}
+.sep-note{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.4}
+.rm{border:0;background:none;color:#b42318;cursor:pointer;text-decoration:underline;font-size:13px;white-space:nowrap}
+.pay-hint{margin-top:8px;text-align:center;font-size:12px;color:var(--mute);line-height:1.4}
+.gate{margin-top:12px;padding:12px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;font-size:13px;color:#92400e}
+.gate.ok{background:#f0fdf4;border-color:#bbf7d0;color:var(--ok)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:9px;display:none;z-index:99;font-size:14px;max-width:90vw;text-align:center}
+footer{padding:28px 0;border-top:1px solid var(--line)}
+@media(max-width:850px){.hero,.desk{grid-template-columns:1fr}aside{position:static;max-height:none}}
+</style>
+</head>
+<body>
+<header class="w"><b>@being_wadian Ad Desk</b><a href="#book">Book a Sunday</a></header>
+<main class="w">
+<section class="hero">
+ <div>
+  <h1>Put your brand in Pune’s Sunday feed.</h1>
+  <p class="mute">Paid collaborations on three Instagram pages. Pick your pages and formats, pay a separate ₹49 appointment fee to submit your brief, and pay the full package total only after approval.</p>
+ </div>
+ <div class="drop">Next open drop<b id="next"></b>Briefs close 48 hours before the drop.<a class="btn" href="#book">Start your brief</a></div>
+</section>
+
+<section class="grid">
+ <div class="box stat"><b>60,000+</b>organic views in 90 days</div>
+ <div class="box stat"><b>29,000+</b>views on a recent Sunday reel</div>
+ <div class="box stat"><b>1,200+</b>shares on past reels</div>
+</section>
+
+<section>
+ <h2>Our pages</h2>
+ <div class="grid">
+  <div class="box"><h3 style="margin-top:0">@being_wadian</h3><p>Campus life and Pune youth trends.</p><a href="https://www.instagram.com/being_wadian" target="_blank" rel="noopener">View on Instagram</a></div>
+  <div class="box"><h3 style="margin-top:0">@amn_vlogs</h3><p>Daily vlogs, lifestyle and local spots.</p><a href="https://www.instagram.com/amn_vlogs/" target="_blank" rel="noopener">View on Instagram</a></div>
+  <div class="box"><h3 style="margin-top:0">@das_jokes</h3><p>Comedy, memes and short-form hooks.</p><a href="https://www.instagram.com/das_jokes/" target="_blank" rel="noopener">View on Instagram</a></div>
+  <div class="box"><h3 style="margin-top:0">@amnvlogsyt</h3><p>YouTube sponsorships are coming soon.</p><a href="https://www.youtube.com/@amnvlogsyt" target="_blank" rel="noopener">View channel</a></div>
+ </div>
+</section>
+
+<section class="desk" id="book">
+ <div class="box">
+  <h2>Build your brief</h2>
+  <h3>1. Pages (select 1, 2, or all 3)</h3>
+  <div class="grid" id="accounts"></div>
+  <h3>2. Formats (select 1, 2, or all 3)</h3>
+  <div class="grid" id="formats"></div>
+  <h3>3. Campaign</h3>
+  <label for="cat">Category<select id="cat"><option value="">Select</option><option>Food and beverages</option><option>Fashion and grooming</option><option>Tech and apps</option><option>Education and coaching</option><option>Local store or event</option><option>D2C brand</option><option>Other</option></select></label>
+  <label for="sunday">Sunday<select id="sunday"></select></label>
+  <label for="desc">What should we promote?<textarea id="desc" rows="3" maxlength="600" placeholder="Product, offer, and whether you have a ready creative"></textarea></label>
+  <label for="link">Reference link (optional)<input id="link" type="url" placeholder="https://"></label>
+  <label for="mode">How will we work together?<select id="mode"><option>Online assets</option><option>Ship product to Pune</option><option>Shoot in Pune</option></select></label>
+  <button class="btn" id="add" type="button">Add to campaign</button>
+  <h3>4. Your details</h3>
+  <label for="brand">Brand name<input id="brand" autocomplete="organization" placeholder="e.g., Cafe Goodluck"></label>
+  <label for="email">Reply email<input id="email" type="email" autocomplete="email" placeholder="you@brand.com"></label>
+  <label for="site">Instagram or website (optional)<input id="site" placeholder="@yourbrand or https://"></label>
+ </div>
+
+ <aside class="box">
+  <h2>Your campaign</h2>
+  <div id="cart"></div>
+  <div class="row"><span>Appointment fee (now)</span><b>₹49</b></div>
+  <div class="row"><span>Campaign package total</span><b id="total">₹0</b></div>
+  <div class="row strong"><span>Due after approval</span><b id="due">₹0</b></div>
+  <p class="sep-note">₹49 is a separate appointment &amp; brief-review fee — it is not deducted from the campaign package total.</p>
+
+   <button class="btn pay" id="send" type="button">Submit Brief &amp; Pay ₹49 ↗</button>
+  <p class="pay-hint">
+    Sends your brief automatically and opens Razorpay (fixed <b>₹49</b> — UPI, Card, NetBanking).
+    <br><a id="rzpFallback" href="#" target="_blank" rel="noopener noreferrer">Open Razorpay ₹49 Payment Page ↗</a>
+  </p>
+
+  <button class="btn alt" id="copy" type="button">Copy brief instead</button>
+  <p style="margin-top:10px"><small>We match your ₹49 Razorpay payment using your email and brand name before confirming your Sunday slot.</small></p>
+ </aside>
+</section>
+
+<section>
+ <h2>Good to know</h2>
+ <details><summary>What happens after I send the brief?</summary><p>We verify your ₹49 appointment payment in Razorpay, review your brief, and reply by email to confirm your Sunday slot along with a fixed Razorpay link for the full campaign package.</p></details>
+ <details><summary>Is the ₹49 deducted from my campaign total?</summary><p>No. The ₹49 is a separate appointment and brief-review fee. If your brief is approved, the full campaign package total is payable via Razorpay.</p></details>
+ <details><summary>When do ads go live?</summary><p>Sundays only. Feed posts stay up for at least 30 days.</p></details>
+ <details><summary>What do you refuse?</summary><p>Betting, adult content and unverified financial apps.</p></details>
+ <details><summary>How do I pay the campaign total?</summary><p>Once approved, we send a fixed-amount Razorpay link (UPI, Credit/Debit Card, or NetBanking) for the exact package price.</p></details>
+</section>
+</main>
+<footer class="w">Questions? <a href="mailto:dasgroupsltd@gmail.com">dasgroupsltd@gmail.com</a></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// === CONFIG ===
+const APPT_FEE = 49;
+const MAIL = "dasgroupsltd@gmail.com";
+const RAZORPAY_URL = "https://rzp.io/rzp/PjgMUWpd"
+const APPROVE_FILE = "approve.html";
+const WEB3FORMS_KEY = "9743f448-b331-47b7-ad32-ab52c49eb2a8";
+
+const PAGES = ["@being_wadian", "@amn_vlogs", "@das_jokes"];
+const FORMATS = {
+  Story: [99, 49, "24h, link sticker and tag"],
+  "Feed post": [499, 249, "On the grid for 30+ days"],
+  Reel: [799, 349, "Vertical video, collab option"]
+};
+// ==============
+
+const $ = id => document.getElementById(id);
+const acc = new Set(), fmt = new Set();
+let cart = [], timer;
+
+const isPlaceholderUrl = () => !RAZORPAY_URL || RAZORPAY_URL.includes("YOUR_FIXED_49_LINK");
+
+const rzpFallback = $("rzpFallback");
+rzpFallback.href = RAZORPAY_URL;
+rzpFallback.onclick = e => {
+  if (isPlaceholderUrl()) {
+    e.preventDefault();
+    toast("Paste your published fixed ₹49 Razorpay Payment Page URL into RAZORPAY_URL first.");
+  }
+};
+
+function toast(m) {
+  const t = $("toast");
+  t.textContent = m;
+  t.style.display = "block";
+  clearTimeout(timer);
+  timer = setTimeout(() => t.style.display = "none", 3200);
+}
+
+function picker(box, name, sub, set) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "pick";
+  b.setAttribute("aria-pressed", "false");
+  const title = document.createElement("b");
+  title.textContent = name;
+  const small = document.createElement("small");
+  small.textContent = sub;
+  b.append(title, small);
+  b.onclick = () => {
+    set.has(name) ? set.delete(name) : set.add(name);
+    b.setAttribute("aria-pressed", String(set.has(name)));
+  };
+  $(box).append(b);
+}
+PAGES.forEach(p => picker("accounts", p, "Instagram", acc));
+for (const [n, [base, extra, d]] of Object.entries(FORMATS)) {
+  picker("formats", n, `₹${base}, +₹${extra} per extra page · ${d}`, fmt);
+}
+
+// Next open Sundays (48-hour cutoff)
+const day = new Date();
+day.setHours(0, 0, 0, 0);
+const offset = (7 - day.getDay()) % 7;
+day.setDate(day.getDate() + offset);
+if (day.getTime() - Date.now() < 48 * 36e5) day.setDate(day.getDate() + 7);
+
+for (let i = 0; i < 6; i++) {
+  const s = day.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  $("sunday").add(new Option(s, s));
+  if (!i) $("next").textContent = day.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
+  day.setDate(day.getDate() + 7);
+}
+
+const total = () => cart.reduce((s, i) => s + i.price, 0);
+function render() {
+  const box = $("cart");
+  box.innerHTML = "";
+  if (!cart.length) {
+    box.textContent = "Nothing added yet. Pick pages and formats to begin.";
+  } else {
+    cart.forEach((it, i) => {
+      const row = document.createElement("div");
+      row.className = "row";
+      const info = document.createElement("span");
+      info.textContent = `${it.format} (${it.pages.join(", ")}) · ${it.sunday}: ₹${it.price}`;
+      const x = document.createElement("button");
+      x.type = "button";
+      x.className = "rm";
+      x.textContent = "Remove";
+      x.onclick = () => { cart.splice(i, 1); render(); };
+      row.append(info, x);
+      box.append(row);
+    });
+  }
+  const sum = total();
+  $("total").textContent = "₹" + sum;
+  $("due").textContent = "₹" + sum;
+}
+render();
+
+$("add").onclick = () => {
+  const desc = $("desc").value.trim(), category = $("cat").value;
+  if (!acc.size) return toast("Pick at least one page.");
+  if (!fmt.size) return toast("Pick at least one format.");
+  if (!category || !desc) return toast("Choose a category and describe what to promote.");
+  if ($("link").value.trim() && !$("link").checkValidity()) return toast("Start the reference link with https://");
+
+  const chosenPages = [...acc];
+  fmt.forEach(f => {
+    const item = {
+      format: f,
+      pages: chosenPages,
+      price: FORMATS[f][0] + (chosenPages.length - 1) * FORMATS[f][1],
+      category,
+      desc,
+      sunday: $("sunday").value,
+      mode: $("mode").value,
+      link: $("link").value.trim() || "None"
+    };
+    cart = cart.filter(c => !(c.format === f && c.sunday === item.sunday));
+    cart.push(item);
+  });
+  $("desc").value = "";
+  $("link").value = "";
+  render();
+  toast("Added to your campaign.");
+};
+
+function ready() {
+  if (!cart.length) return toast("Add at least one format first.");
+  if (!$("brand").value.trim()) return toast("Enter your brand name.");
+  if (!$("email").value.trim() || !$("email").checkValidity()) return toast("Enter a valid reply email.");
+  return true;
+}
+
+
+function buildApproveUrl() {
+  const first = cart[0] || {};
+  const isSingle = cart.length === 1;
+  const fmtVal = !isSingle
+    ? "custom"
+    : first.format === "Reel" ? "799,349"
+    : first.format === "Feed post" ? "499,249"
+    : "99,49";
+  const sundays = [...new Set(cart.map(c => c.sunday))].join(" / ");
+  const summary = cart.map(c => `${c.format} (${c.pages.join(", ")}) — ₹${c.price}`).join("; ");
+  const params = new URLSearchParams({
+    brand: $("brand").value.trim(),
+    email: $("email").value.trim(),
+    sunday: sundays,
+    format: fmtVal,
+    pages: String(isSingle && first.pages ? first.pages.length : 1),
+    total: String(total()),
+    summary,
+    appt: String(APPT_FEE),
+  });
+  const base = location.protocol.startsWith("http")
+    ? new URL(APPROVE_FILE, location.href).href
+    : APPROVE_FILE;
+  return `${base}?${params.toString()}`;
+}
+
+function brief() {
+  if (!ready()) return;
+  const pkgTotal = total();
+  return [
+    `Brand: ${$("brand").value.trim()}`,
+    `Email: ${$("email").value.trim()}`,
+    `Site: ${$("site").value.trim() || "None"}`,
+    `₹${APPT_FEE} Appointment Fee Payment Page: ${RAZORPAY_URL}`,
+    `Check ₹${APPT_FEE} payment in Razorpay Dashboard under email (${$("email").value.trim()}) or brand (${$("brand").value.trim()}).`,
+    `Note: ₹${APPT_FEE} is a separate appointment/review fee (NOT deducted from package total).`,
+    "",
+    ...cart.map((c, i) => `${i + 1}. ${c.format}, ₹${c.price}\nPages: ${c.pages.join(", ")}\nDrop: ${c.sunday}\nCategory: ${c.category}\nMode: ${c.mode}\nLink: ${c.link}\nBrief: ${c.desc}\n`),
+    `Campaign Package Total (due after approval): ₹${pkgTotal}`,
+    "",
+    `Approve & Auto-Fill Tool:\n${buildApproveUrl()}`
+  ].join("\n");
+}
+
+$("send").onclick = async () => {
+  const b = brief();
+  if (!b) return;
+  if (isPlaceholderUrl()) {
+    return toast("Paste your published fixed ₹49 Razorpay Payment Page URL into RAZORPAY_URL first.");
+  }
+
+  const btn = $("send");
+  btn.disabled = true;
+  btn.textContent = "Sending brief & opening Razorpay...";
+
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: `[APPT ₹${APPT_FEE} CHECK] Ad brief: ${$("brand").value.trim()}`,
+        from_name: $("brand").value.trim(),
+        replyto: $("email").value.trim(),
+        message: b
+      })
+    });
+    const data = await res.json();
+    if (data.success) {
+      btn.textContent = "✓ Brief Sent! Redirecting to Razorpay...";
+      toast("Brief sent! Opening Razorpay to complete ₹49 payment...");
+      setTimeout(() => { window.location.href = RAZORPAY_URL; }, 700);
+    } else {
+      throw new Error(data.message || "Submission failed");
+    }
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = "Submit Brief & Pay ₹49 ↗";
+    toast("Auto-send failed—use 'Copy brief instead'.");
+  }
+};
+
+
+function copy(text, ok) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => toast(ok), () => toast("Couldn’t copy. Please select and copy by hand."));
+  } else {
+    toast("Couldn’t copy on this browser.");
+  }
+}
+$("copy").onclick = () => {
+  const b = brief();
+  if (b) copy(b, "Copied. Paste it into an email to " + MAIL);
+};
+</script>
+</body>
+</html>

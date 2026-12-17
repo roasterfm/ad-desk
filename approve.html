@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Approve & Balance · @being_wadian Ad Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#151a35;--mute:#565c78;--line:#dde0ec;--blue:#2d43d8;--ok:#15803d;--sun:#ffc531}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 16px}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+h1{font-size:28px;margin-bottom:6px}
+.wrap{max-width:760px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:600;font-size:13px;margin-top:12px}
+input,select,textarea{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.row.total{font-size:18px;font-weight:800;border-bottom:0;color:var(--ok)}
+.btn{display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:600 15px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.btn.ok{background:var(--ok)}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.badge{display:inline-block;background:var(--sun);color:var(--ink);font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;margin-bottom:8px;text-transform:uppercase}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:10px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:9px;display:none;font-size:14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Internal Tool · @being_wadian</span>
+  <h1>Approve Brief & Send Balance Link</h1>
+  <p style="color:var(--mute)">Pick the agreed package, paste the Razorpay link for the remaining balance, and send the confirmation.</p>
+
+  <div class="card">
+    <div class="grid">
+      <label>Brand Name<input id="brand" placeholder="e.g., Cafe Goodluck"></label>
+      <label>Client Email<input id="email" type="email" placeholder="you@brand.com"></label>
+      <label>Sunday Drop Date<input id="sunday" placeholder="e.g., Sun, 27 Dec 2026"></label>
+      <label>Format<select id="format">
+        <option value="99,49">Story (₹99, +₹49/extra page)</option>
+        <option value="499,149">Feed post (₹499, +₹149/extra page)</option>
+        <option value="799,249">Reel (₹799, +₹249/extra page)</option>
+      </select></label>
+      <label>Number of Pages<select id="pages">
+        <option value="1">1 page</option>
+        <option value="2">2 pages</option>
+        <option value="3">3 pages (all 3)</option>
+      </select></label>
+      <label>Reservation Paid (₹)<input id="paid" type="number" value="49" min="0"></label>
+    </div>
+
+    <label>Paste Razorpay Payment Link for the Balance<input id="rzpLink" type="url" placeholder="https://rzp.io/i/..."></label>
+
+    <div style="margin-top:16px">
+      <div class="row"><span>Package Total</span><b id="total">₹99</b></div>
+      <div class="row"><span>Less: Reservation Paid</span><b id="less">-₹49</b></div>
+      <div class="row total"><span>Balance Due Now</span><span id="balance">₹50</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:18px">Ready-to-Send Approval Message</h2>
+    <pre id="preview"></pre>
+    <div class="grid">
+      <button class="btn ok" id="copyBtn" type="button">Copy Message (WhatsApp / DM)</button>
+      <a class="btn alt" id="emailBtn" href="#">Open in Gmail Web ↗</a>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let t;
+const toast=m=>{const el=$("toast");el.textContent=m;el.style.display="block";clearTimeout(t);t=setTimeout(()=>el.style.display="none",2600)};
+
+function calc(){
+  const [base,extra]=$("format").value.split(",").map(Number);
+  const count=Number($("pages").value);
+  const paid=Math.max(0,Number($("paid").value)||0);
+  const total=base+(count-1)*extra;
+  const bal=Math.max(0,total-paid);
+
+  $("total").textContent="₹"+total;
+  $("less").textContent="-₹"+paid;
+  $("balance").textContent="₹"+bal;
+
+  const brand=$("brand").value.trim()||"there";
+  const sunday=$("sunday").value.trim()||"your selected Sunday";
+  const fmtName=$("format").options[$("format").selectedIndex].text.split(" (")[0];
+  const rzp=$("rzpLink").value.trim()||"[PASTE RAZORPAY LINK HERE]";
+
+  const msg=[
+    `Hi ${brand},`,
+    ``,
+    `Great news—your brief for @being_wadian Ad Desk has been approved for ${sunday}!`,
+    ``,
+    `• Format: ${fmtName} (${count} page${count>1?"s":""})`,
+    `• Package Total: ₹${total}`,
+    `• Reservation Already Paid: ₹${paid}`,
+    `• Balance Due: ₹${bal}`,
+    ``,
+    `Please complete the remaining balance here to lock in your slot:`,
+    `${rzp}`,
+    ``,
+    `Once paid, reply with your final creative/assets and we’ll confirm the posting time.`,
+    ``,
+    `— @being_wadian Ad Desk`
+  ].join("\n");
+
+  $("preview").textContent=msg;
+
+  const to=encodeURIComponent($("email").value.trim());
+  const subj=encodeURIComponent(`Approved! Pay ₹${bal} balance · ${brand} × @being_wadian`);
+  const body=encodeURIComponent(msg);
+  $("emailBtn").href=`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subj}&body=${body}`;
+}
+
+["brand","email","sunday","format","pages","paid","rzpLink"].forEach(id=>{
+  $(id).addEventListener("input",calc);
+  $(id).addEventListener("change",calc);
+});
+
+$("copyBtn").onclick=()=>{
+  navigator.clipboard.writeText($("preview").textContent).then(()=>toast("Approval message copied!"));
+};
+
+calc();
+</script>
+</body>
+</html>
